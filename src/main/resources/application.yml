@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: secure-api-jwt-rbac
+  datasource:
+    url: jdbc:postgresql://localhost:5432/secure_api
+    username: secure_api
+    password: secure_api
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-use-a-long-random-secret-at-least-32-chars}
+    expiration-ms: 86400000
